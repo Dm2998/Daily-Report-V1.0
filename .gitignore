@@ -1,0 +1,7 @@
+*.json
+*.pdf
+*.db
+*.sqlite*
+.env*
+.vercel/
+node_modules/

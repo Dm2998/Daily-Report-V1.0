@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18354b">
+<title>Daily Vending Report</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+
+</head>
+<body>
+<header><div><h1>Daily Vending Report</h1><p>Inspection &amp; restocking</p></div><div id="saved" role="status">Opening storage…</div></header>
+<main id="app">
+<section class="panel meta" id="metadata">
+<label class="field">Report date<input type="date" id="date"></label>
+<label class="field">Location<input id="location" placeholder="Site / building" maxlength="160"></label>
+<label class="field">Operator<input id="operator" placeholder="Your name" maxlength="160"></label>
+</section>
+<div class="stats">
+<div class="stat"><span>Inspected</span><strong id="inspected">0 / 28</strong></div>
+<div class="stat"><span>Glass cleaned</span><strong id="cleaned">0 / 28</strong></div>
+<div class="stat alert"><span>Pending refills</span><strong id="pending">0</strong></div>
+<div class="stat"><span>Issues recorded</span><strong id="issues">0</strong></div>
+</div>
+<nav class="nav" aria-label="App sections"><button data-view="machines" class="active">Machines</button><button data-view="restock">Restock</button><button data-view="report">Report</button><button data-view="history">History</button></nav>
+<section id="machinesView">
+<div class="row"><h2 style="margin:0">Machine inventory</h2><span class="muted">28 machines · 8 categories</span></div>
+<label class="sr" for="filter">Search machine</label><input id="filter" type="search" placeholder="Search machine ID or category" style="margin:12px 0 2px">
+<div id="machineList"></div>
+</section>
+<section id="inspectionView" hidden>
+<button id="back" class="secondary" style="margin-bottom:12px">← All machines</button>
+<div class="panel" id="inspection"></div>
+<div class="panel"><div class="section-head"><h2>Sysco · Products</h2><span class="status-pill warn" id="machinePending">0 pending</span></div><p class="notice">Select products to refill. Enter quantity if known.</p><div id="productTabs" class="product-tabs"></div><div id="productList"></div></div>
+<button class="green" id="finishInspection" style="width:100%">Save inspection &amp; return</button>
+</section>
+<section id="restockView" hidden>
+<div class="panel"><div class="section-head"><h2>Restock queue</h2><span id="queueCount" class="status-pill warn">0 pending</span></div><p class="notice">Unfinished items stay here across dates until refilled.</p><div id="queue"></div></div>
+<div class="panel"><h2>Sysco packing list</h2><p class="notice">Consolidated pending quantities across all machines. Unknown quantities stay separate.</p><div id="packing"></div><div class="actions"><button id="copyPacking" class="secondary">Copy packing list</button><button id="packPDF" class="primary">Packing PDF</button></div><div id="packLinks" class="actions" hidden><a id="packDownload" class="button primary" download>Download PDF</a><a id="packOpen" class="button secondary" target="_blank" rel="noopener">Open PDF</a></div><p id="packMsg" role="status" class="notice"></p></div>
+<div class="panel"><h2>Refilled on selected date</h2><div id="completed"></div></div>
+</section>
+<section class="panel" id="reportView" hidden><div class="section-head"><h2>Daily report</h2></div><p class="notice">All 28 machines, readings, glass checks, notes and restock activity.</p>
+<div id="reportActions" class="actions"><button id="preparePDF" class="primary">Prepare PDF</button><button id="copyReport" class="secondary">Copy report</button><button id="print" class="secondary">Print / Save PDF</button></div>
+<div id="pdfActions" hidden class="actions"><a id="download" class="button primary" download>Download PDF</a><a id="openPdf" class="button secondary" target="_blank" rel="noopener">Open PDF</a><button id="sharePdf" class="secondary">Share PDF</button></div>
+<p class="notice" id="reportMessage" role="status"></p><pre id="reportText" tabindex="0"></pre></section>
+<section id="historyView" hidden>
+<div class="panel"><h2>Saved inspection days</h2><p class="notice">Choose a saved date to view or continue its report.</p><div id="history"></div></div>
+<div class="panel"><h2>Data backup</h2><p class="notice">Keep private backups. Browser storage is not a permanent cloud database.</p><div class="actions"><button id="backup" class="primary">Download backup</button><button id="protect" class="secondary">Request persistent storage</button></div><label class="field">Restore JSON backup<input type="file" id="restore" accept=".json,application/json"></label><p class="notice" id="storageMessage" role="status"></p></div>
+<div class="panel"><h2>Start or reset a day</h2><p class="notice">Starting today keeps previous inspection records. Reset clears only the selected day's inspection fields and keeps restock tasks.</p><div class="actions"><button id="newDay" class="primary">Open today</button><button id="resetDay" class="danger">Reset selected day</button></div></div>
+</section>
+</main>
+<footer class="footer"><button id="footMachines" class="secondary">Machines</button><button id="footRestock" class="secondary">Restock · <span id="footCount">0</span></button><button id="footReport" class="primary">Daily report</button></footer>
+
+</body>
+</html>
